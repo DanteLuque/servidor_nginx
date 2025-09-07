@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    container_name: shared-peli
+    restart: always
+    ports:
+      - "8000:80"
+
+  ngrok:
+    image: ngrok/ngrok:latest
+    restart: always
+    command: http --domain=${NGROK_DOMAIN} app:80
+    environment:
+      - NGROK_AUTHTOKEN=${NGROK_AUTHTOKEN}
+    ports:
+      - "4141:4040"
+    depends_on:
+      - app
