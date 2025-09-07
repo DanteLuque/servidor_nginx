@@ -6,7 +6,7 @@ services:
     container_name: shared-peli-ngrok
     restart: always
     ports:
-      - "8000:80"
+      - "80:80"
 
   ngrok:
     image: ngrok/ngrok:latest
