@@ -3,7 +3,7 @@ version: '3.8'
 services:
   app:
     build: .
-    container_name: shared-peli
+    container_name: shared-peli-ngrok
     restart: always
     ports:
       - "8000:80"
